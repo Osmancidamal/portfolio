@@ -902,7 +902,7 @@
   // touch, scrollbar drag, native keys: if the scroll stops half way through a scene, finish it
   let snapTimer = 0;
   function snapIfBetween() {
-    if (reduceMotion || sc.raf || sc.holding || !current) return;
+    if (reduceMotion || busy || sc.raf || sc.holding || !current) return;
     const y = page.scrollTop;
     for (const z of scenes()) {
       if (!(y > z[0] + 1 && y < z[1] - 1)) continue;
@@ -929,7 +929,11 @@
   window.addEventListener('pointerup', release);
 
   page.addEventListener('keydown', (e) => {
-    if (reduceMotion || busy || !current || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (reduceMotion || !current || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (busy) {   // no scrolling while the drawing is in flight
+      if (['PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End', ' '].includes(e.key)) e.preventDefault();
+      return;
+    }
     if (e.key === ' ' && e.target.closest('button, a, input, textarea, select')) return;
     const down = ['PageDown', 'ArrowDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey);
     const up = ['PageUp', 'ArrowUp'].includes(e.key) || (e.key === ' ' && e.shiftKey);
@@ -957,18 +961,23 @@
     stopScroll();
     page.scrollTop = 0;
     sc.pos = sc.target = sc.prevY = 0;
+    // hero size first: the reveal measures the hero, and the last page (About) may have left it short
+    heroFrac = p.heroH || 0.5;
+    page.classList.toggle('short-hero', !!p.heroH);
     setupReveal(p);
     setupFlight();
     document.body.classList.add('pj-open');
     if (push) { history.pushState({ project: id }, '', `#${id}`); pushed = true; }
 
-    heroFrac = p.heroH || 0.5;
-    page.classList.toggle('short-hero', !!p.heroH);
     const r1 = heroRect(getVB(vehicle));
     const finish = () => {
       sheetLayer.appendChild(fly);
       place(fly, r1);
       fly.style.transformOrigin = '0 0';
+      // the page may have scrolled during the flight (touch, keys, scrollbar) while the drawing was not
+      // on the sheet yet: measure again and force a full redraw so the drawing catches up
+      layoutReveal();
+      layoutFlight();
       renderScenes();
       fly.classList.add('landed');
       // landing flash: amber tint fading out, done as a GPU filter (no per-line repaint)
@@ -1023,7 +1032,17 @@
       { duration: 900, delay: 1150, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'both' });
     revealContent(1100);
 
-    flight.finished.then(() => { finish(); flight.cancel(); svg.style.willChange = ''; });
+    // land once: when the flight ends, or by a timer in case the browser holds back the end
+    // (tab in the background, a busy computer dropping frames)
+    let landed = false;
+    const land = () => {
+      if (landed || current?.fly !== fly) return;
+      landed = true;
+      clearTimeout(landTimer);
+      finish(); flight.cancel(); svg.style.willChange = '';
+    };
+    const landTimer = setTimeout(land, 1400 + 600);
+    flight.finished.then(land, land);
   }
 
   function closeProject({ fromPop = false } = {}) {
@@ -1084,12 +1103,18 @@
     fly.animate([{ filter: 'none' }, { filter: INK, offset: 0.2 }, { filter: INK, offset: 0.7 }, { filter: 'none', offset: 0.9 }, { filter: 'none' }],
       { duration: 1300, easing: 'linear' });
     const back = fly.animate([{ transform: 'none' }, { transform: to }], { duration: 1300, easing: EASE_FLY, fill: 'forwards' });
-    Promise.all([back.finished, skies]).then(done);
+    // same as landing: finish once, also if the browser holds back the end of the animations
+    let closed = false;
+    const finishClose = () => { if (closed) return; closed = true; clearTimeout(closeTimer); done(); };
+    const closeTimer = setTimeout(finishClose, 1300 + 1600 + 800);
+    Promise.all([back.finished, skies]).then(finishClose, finishClose);
   }
 
   page.addEventListener('click', (e) => { if (e.target.closest('[data-back]')) closeProject(); });
 
-  window.addEventListener('popstate', () => {
+  window.addEventListener('popstate', function onPop() {
+    // back/forward pressed while a drawing is still flying: try again once it has landed
+    if (busy) { setTimeout(onPop, 150); return; }
     const id = decodeURIComponent(location.hash.slice(1));
     if (current && current.id !== id) closeProject({ fromPop: true });
     else if (!current && PROJECTS[id]) openProject(id, { push: false });

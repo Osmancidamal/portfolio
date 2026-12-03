@@ -1,0 +1,368 @@
+{
+ "method": "declared",
+ "source": "css, index.html",
+ "files": 2,
+ "elements": null,
+ "color": {
+  "accents": [
+   {
+    "hex": "#f5c26b",
+    "count": 3,
+    "oklch": [
+     0.842,
+     0.12,
+     79
+    ],
+    "sources": {
+     "buttonText": 1,
+     "buttonBorder": 1,
+     "focus": 1
+    },
+    "score": 0.6
+   },
+   {
+    "hex": "#082a50",
+    "count": 1,
+    "oklch": [
+     0.285,
+     0.079,
+     254
+    ],
+    "sources": {
+     "button": 1
+    },
+    "score": 0.24
+   },
+   {
+    "hex": "#12497f",
+    "count": 1,
+    "oklch": [
+     0.401,
+     0.106,
+     252
+    ],
+    "sources": {
+     "hover": 1
+    },
+    "score": 0.11
+   },
+   {
+    "hex": "#9cc4ec",
+    "count": 1,
+    "oklch": [
+     0.805,
+     0.071,
+     249
+    ],
+    "sources": {
+     "buttonBorder": 1
+    },
+    "score": 0.07
+   }
+  ],
+  "neutrals": [
+   {
+    "hex": "#ffffff",
+    "count": 4,
+    "oklch": [
+     1.0,
+     0.0,
+     90
+    ]
+   },
+   {
+    "hex": "#e8f1fb",
+    "count": 1,
+    "oklch": [
+     0.954,
+     0.017,
+     251
+    ]
+   },
+   {
+    "hex": "#000000",
+    "count": 1,
+    "oklch": [
+     0.0,
+     0.0,
+     0
+    ]
+   },
+   {
+    "hex": "#f6faff",
+    "count": 1,
+    "oklch": [
+     0.984,
+     0.008,
+     254
+    ]
+   },
+   {
+    "hex": "#e3eef9",
+    "count": 1,
+    "oklch": [
+     0.944,
+     0.019,
+     248
+    ]
+   },
+   {
+    "hex": "#c7dbf0",
+    "count": 1,
+    "oklch": [
+     0.883,
+     0.036,
+     250
+    ]
+   }
+  ],
+  "confidence": "high",
+  "count": 3,
+  "basis": "on buttonBorder, buttonText, focus; ranked by count x chroma",
+  "borders": {},
+  "note": "the accent hex is the reference's identity, a measurement only: carry its role and chroma level, never the hue as the person's primary",
+  "neutralTint": {
+   "chroma": 0.036,
+   "hue": 250,
+   "count": 1,
+   "confidence": "low"
+  },
+  "accentChroma": 0.12
+ },
+ "type": {
+  "body": {
+   "px": 15.0,
+   "share": 0.75,
+   "count": 3,
+   "confidence": "high",
+   "basis": "75% of the weighted font-size declarations on body, p and prose selectors"
+  },
+  "largestHeading": {
+   "px": 96.0,
+   "count": 1
+  },
+  "headingRatio": {
+   "value": 6.4,
+   "confidence": "medium",
+   "basis": "largest heading / body size; one page can mislead"
+  },
+  "scale": {
+   "base": 15.0,
+   "ratio": 1.414,
+   "meanLogResidual": 0.0795,
+   "relativeResidual": 0.23,
+   "reading": "loose fit: keep measured sizes as overrides",
+   "sizes": [
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0,
+    16.0,
+    17.0,
+    18.0,
+    20.0,
+    21.0,
+    22.0,
+    26.0,
+    29.0,
+    30.0,
+    32.0,
+    34.0,
+    38.0,
+    96.0
+   ]
+  },
+  "families": [
+   "Barlow Condensed",
+   "Barlow"
+  ],
+  "minorFaces": [],
+  "systemFaces": [],
+  "primaryIsSystem": false,
+  "weights": [
+   400,
+   500,
+   600
+  ]
+ },
+ "bodySize": 15.0,
+ "space": {
+  "unit": 4,
+  "shareDivisible": {
+   "8": 0.22,
+   "5": 0.18,
+   "4": 0.42
+  },
+  "steps": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20,
+   22,
+   24,
+   26,
+   28,
+   30,
+   34
+  ],
+  "count": 67,
+  "confidence": "low"
+ },
+ "radius": {
+  "control": {
+   "px": 6,
+   "count": 1,
+   "share": 1.0,
+   "confidence": "medium",
+   "values": {
+    "6": 1
+   }
+  },
+  "container": {
+   "px": 10,
+   "count": 1,
+   "share": 1.0,
+   "confidence": "medium",
+   "values": {
+    "10": 1
+   }
+  },
+  "ignored": {
+   "other": 6,
+   "media": 4
+  },
+  "basis": "controls (buttons, inputs) and containers (cards, dialogs, menus) apart; inline links, badges, decorative pills and images ignored",
+  "mostCommon": 6,
+  "roundnessDial": 42
+ },
+ "depth": {
+  "shadows": [
+   "0px 0px 18px 4px rgba(245, 194, 107, 0.45)",
+   "0px 0px 24px 6px rgba(245, 194, 107, 0.35)"
+  ],
+  "hint": "shadow-ladder",
+  "levels": [
+   {
+    "level": "high",
+    "blur": 18.0,
+    "y": 0.0,
+    "alpha": 0.45,
+    "count": 2
+   }
+  ],
+  "rings": 0,
+  "ignored": {},
+  "count": 2,
+  "confidence": "medium",
+  "basis": "2 element(s) with elevation shadows, levels by blur and offset"
+ },
+ "motion": {
+  "durations": [
+   200.0,
+   250.0,
+   500.0,
+   600.0,
+   700.0,
+   1100.0,
+   1400.0,
+   1800.0
+  ],
+  "median": 600.0,
+  "durationMultiplier": 2.18,
+  "easings": [
+   "ease-out",
+   "cubic-bezier(.45,0,.2,1)",
+   "cubic-bezier(.65,0,.35,1)"
+  ],
+  "overshoot": false,
+  "count": 13,
+  "character": "eased",
+  "confidence": "medium",
+  "note": "CSS transitions and Web Animations only; canvas drawing and states that need interaction are not visible; declared, not necessarily rendered"
+ },
+ "summary": {
+  "bodySize": {
+   "value": 15.0,
+   "confidence": "high",
+   "count": 3,
+   "basis": "75% of the weighted font-size declarations on body, p and prose selectors"
+  },
+  "headingRatio": {
+   "value": 6.4,
+   "confidence": "medium",
+   "count": 1,
+   "basis": "largest heading 96 px / body; one page can mislead"
+  },
+  "accent": {
+   "value": {
+    "chroma": 0.12,
+    "usedOn": [
+     "buttonBorder",
+     "buttonText",
+     "focus"
+    ]
+   },
+   "confidence": "high",
+   "count": 3,
+   "basis": "on buttonBorder, buttonText, focus; ranked by count x chroma; the hue is identity and is not carried"
+  },
+  "neutralTint": {
+   "value": {
+    "chroma": 0.036,
+    "hue": 250
+   },
+   "confidence": "low",
+   "count": 1,
+   "basis": "most-used mid-tone neutral"
+  },
+  "radiusControl": {
+   "value": 6,
+   "confidence": "medium",
+   "count": 1,
+   "basis": "controls (buttons, inputs) and containers (cards, dialogs, menus) apart; inline links, badges, decorative pills and images ignored"
+  },
+  "radiusContainer": {
+   "value": 10,
+   "confidence": "medium",
+   "count": 1,
+   "basis": "controls (buttons, inputs) and containers (cards, dialogs, menus) apart; inline links, badges, decorative pills and images ignored"
+  },
+  "depth": {
+   "value": "shadow-ladder",
+   "confidence": "medium",
+   "count": 2,
+   "basis": "2 element(s) with elevation shadows, levels by blur and offset"
+  },
+  "motionMedianMs": {
+   "value": 600.0,
+   "confidence": "medium",
+   "count": 13,
+   "basis": "CSS transitions and Web Animations only; canvas drawing and states that need interaction are not visible; declared, not necessarily rendered"
+  },
+  "spaceUnit": {
+   "value": 4,
+   "confidence": "low",
+   "count": 67,
+   "basis": "share divisible {8: 0.22, 5: 0.18, 4: 0.42}"
+  }
+ },
+ "identity": {
+  "rule": "measurements of the reference's identity, never values to adopt: carry role, chroma level, structure and rhythm; ask for the person's own brand color and typeface",
+  "accentHue": "#f5c26b",
+  "typefaces": [
+   "Barlow Condensed",
+   "Barlow"
+  ]
+ },
+ "neverInferred": [
+  "brandPresence (always ask)",
+  "intent, audience, principles"
+ ]
+}

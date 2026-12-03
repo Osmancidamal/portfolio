@@ -1,0 +1,504 @@
+{
+  "$schema": "opendesigner-state/1",
+  "schema_version": 1,
+  "engine_version": "1.0.0",
+  "levers_version": "levers/1.0 2026-09-23",
+  "opendesigner": {
+    "version": "0.3.1",
+    "created": "0.3.1",
+    "built": "0.3.1"
+  },
+  "mode": "standard",
+  "name": "Portfolyo",
+  "summary": "University-application portfolio: the whole homepage is one large engineering drawing sheet of the owner's builds (rocket, UAVs, VEX robot); clicking a drawing opens its project page.",
+  "context": {
+    "product": "Bütün ana sayfa tek ve büyük bir teknik çizim paftası.",
+    "audience": "",
+    "surfaces": [],
+    "entryPath": "",
+    "memorable": "",
+    "scope": {
+      "in": [],
+      "out": []
+    },
+    "constraints": [],
+    "team": "",
+    "mission": "",
+    "vision": "",
+    "purpose": "",
+    "goals": [],
+    "market": {
+      "analogous": "",
+      "competitors": [],
+      "pattern": "",
+      "gap": "",
+      "conventions": []
+    }
+  },
+  "dials": {
+    "expression": null,
+    "brandPresence": {
+      "value": 20,
+      "set_by": "chosen",
+      "detached": true,
+      "decision": "D-0038",
+      "locked": true
+    },
+    "density": {
+      "value": 60,
+      "set_by": "reference",
+      "detached": true,
+      "decision": "D-0009"
+    },
+    "energy": {
+      "value": 40,
+      "set_by": "reference",
+      "detached": true,
+      "decision": "D-0015"
+    },
+    "roundness": {
+      "value": 42,
+      "set_by": "reference",
+      "detached": true,
+      "decision": "D-0008"
+    },
+    "depth": {
+      "value": 10,
+      "set_by": "reference",
+      "detached": true,
+      "decision": "D-0014",
+      "locked": true
+    },
+    "colorfulness": {
+      "value": 57,
+      "set_by": "reference",
+      "detached": true,
+      "decision": "D-0010"
+    },
+    "warmth": {
+      "value": 13,
+      "set_by": "reference",
+      "detached": true,
+      "decision": "D-0011"
+    }
+  },
+  "preset": null,
+  "style": null,
+  "customStyles": {},
+  "macros": [],
+  "raw": {
+    "brandColor": "#f5c26b",
+    "primaryActionColor": null,
+    "focusColor": null,
+    "neutralBase": "#0b3a6e",
+    "contrastTarget": "AA",
+    "textFace": "Barlow",
+    "displayFace": "Barlow Condensed",
+    "baseSize": 15,
+    "spaceUnit": 4,
+    "platforms": [
+      "web"
+    ],
+    "inputs": [
+      "pointer",
+      "touch"
+    ],
+    "productType": "work-tool",
+    "marketingSurfaces": false,
+    "flags": {
+      "brandExact": true,
+      "tintTowardBrand": false,
+      "motionOff": false,
+      "darkMode": true,
+      "p3": true
+    },
+    "overrides": {},
+    "brandFace": null,
+    "fontLicence": {
+      "web": "OFL",
+      "app": null,
+      "selfHost": null
+    },
+    "fontClass": null,
+    "accentCount": null,
+    "accentHarmony": "triadic",
+    "neutralTint": null,
+    "chartPalette": null,
+    "statusSet": "classic-4",
+    "stateMethod": "hybrid",
+    "darkBase": null,
+    "surfaceLayers": null,
+    "focusStyle": "brand",
+    "focusOffset": 2,
+    "fieldStyle": "outlined",
+    "textScaling": "full",
+    "lineHeightGrid": 4,
+    "tracking": "bands",
+    "numericStyles": true,
+    "spaceLadder": "hybrid",
+    "spaceExtras": [],
+    "groupRatio": null,
+    "breakpoints": null,
+    "glass": null,
+    "borderWidths": [
+      1,
+      2
+    ],
+    "scrim": null,
+    "stateOpacity": "material",
+    "reducedMotion": "replace",
+    "iconStroke": null,
+    "devices": [],
+    "situations": [],
+    "domain": null,
+    "minTarget": null,
+    "focusWidth": 2,
+    "borderDefault": null,
+    "texture": null,
+    "gradients": "none",
+    "secondaryColors": [],
+    "monoFace": "ui-monospace",
+    "scripts": [
+      "Latn"
+    ],
+    "defaultTheme": "dark",
+    "tableRows": "lines",
+    "tableHeader": "sticky",
+    "tableNumbers": "right"
+  },
+  "overrides": {},
+  "answers": {
+    "Q-plat-01": {
+      "value": [
+        "web"
+      ],
+      "set_by": "assumed",
+      "decision": "D-0003",
+      "via": "repo",
+      "locked": false
+    },
+    "Q-scope-07": {
+      "value": "building",
+      "set_by": "assumed",
+      "decision": "D-0006",
+      "via": "repo",
+      "locked": false
+    }
+  },
+  "principles": [
+    "The site is a drawing sheet: thin lines, ruled tables, title block; nothing a drafter would not draw.",
+    "Emphasis comes from size and rules, never ornament: no pills, gradients, glow cards or decorative icons.",
+    "Two typefaces only: Barlow Condensed for technical lettering, Barlow for reading text.",
+    "Amber marks what is interactive, highlighted or still TODO; everything else is line-white or soft blue on navy.",
+    "An admissions reader gets the point in 30 seconds: a no-animation quick view always exists."
+  ],
+  "components": {
+    "base": null,
+    "inventory": [
+      "button",
+      "text-field",
+      "textarea",
+      "select",
+      "checkbox",
+      "radio",
+      "switch",
+      "slider",
+      "tabs",
+      "tooltip",
+      "popover",
+      "dialog",
+      "menu",
+      "progress-bar",
+      "spinner",
+      "banner",
+      "badge",
+      "avatar",
+      "card",
+      "list",
+      "table",
+      "link",
+      "breadcrumbs",
+      "side-navigation",
+      "accordion"
+    ],
+    "notes": {}
+  },
+  "hooks": {
+    "H-logo": {
+      "status": "pending",
+      "name": "Logo, wordmark, symbol, lockups",
+      "question": "Q-brand-03",
+      "files": [],
+      "note": ""
+    },
+    "H-appicon": {
+      "status": "pending",
+      "name": "App icon",
+      "question": "Q-icon-06",
+      "files": [],
+      "note": ""
+    },
+    "H-favicon": {
+      "status": "pending",
+      "name": "Favicon set",
+      "question": "Q-brand-03",
+      "files": [],
+      "note": ""
+    },
+    "H-icons": {
+      "status": "pending",
+      "name": "Custom icons, pictograms, spot icons",
+      "question": "Q-icon-01",
+      "files": [],
+      "note": ""
+    },
+    "H-illus": {
+      "status": "pending",
+      "name": "Illustration, characters, empty-state art",
+      "question": "Q-img-04",
+      "files": [],
+      "note": ""
+    },
+    "H-photo": {
+      "status": "pending",
+      "name": "Photography and art direction",
+      "question": "Q-img-01",
+      "files": [],
+      "note": ""
+    },
+    "H-type": {
+      "status": "pending",
+      "name": "Brand typeface files",
+      "question": "Q-type-02",
+      "files": [],
+      "note": ""
+    },
+    "H-color": {
+      "status": "pending",
+      "name": "Fixed brand colors",
+      "question": "Q-color-01",
+      "files": [],
+      "note": ""
+    },
+    "H-motion": {
+      "status": "pending",
+      "name": "Motion signature and rich media",
+      "question": "Q-img-06",
+      "files": [],
+      "note": ""
+    },
+    "H-motif": {
+      "status": "pending",
+      "name": "Graphic devices, patterns, textures, brand gradients, signature shape",
+      "question": "Q-img-07",
+      "files": [],
+      "note": ""
+    },
+    "H-sound": {
+      "status": "pending",
+      "name": "UI sounds and sonic logo",
+      "question": "Q-motion-08",
+      "files": [],
+      "note": ""
+    },
+    "H-haptic": {
+      "status": "pending",
+      "name": "Custom haptic patterns",
+      "question": "Q-motion-09",
+      "files": [],
+      "note": ""
+    },
+    "H-voice": {
+      "status": "pending",
+      "name": "Voice and tone guide",
+      "question": "Q-voice-01",
+      "files": [],
+      "note": ""
+    },
+    "H-brandbook": {
+      "status": "pending",
+      "name": "Brand guidelines PDF",
+      "question": "Q-ref-01",
+      "files": [],
+      "note": ""
+    }
+  },
+  "zoom": {},
+  "profile": {
+    "voice": "plain"
+  },
+  "blocks": {},
+  "references": {
+    "site": {
+      "tag": "our-product",
+      "kind": "code",
+      "file": "references\\site.json",
+      "proposals": [
+        {
+          "path": "dials.roundness",
+          "value": 42,
+          "confidence": "high",
+          "basis": "most common control radius 6 -> A5 band",
+          "status": "pending"
+        },
+        {
+          "path": "dials.density",
+          "value": 60,
+          "confidence": "high",
+          "basis": "body 15.0px -> A3 bands",
+          "status": "pending"
+        },
+        {
+          "path": "dials.depth",
+          "value": 80,
+          "confidence": "high",
+          "basis": "shadow-ladder, median shadow strength 0.45 (alpha weighted by softness) -> A6 bands",
+          "status": "pending"
+        },
+        {
+          "path": "dials.colorfulness",
+          "value": 57,
+          "confidence": "high",
+          "basis": "top accent HCT chroma 37.8, 2 distinct accent hue(s) -> A7 anchors",
+          "status": "pending"
+        },
+        {
+          "path": "dials.warmth",
+          "value": 13,
+          "confidence": "high",
+          "basis": "neutral tint chroma 0.036 at hue 250.0 -> A8 anchors",
+          "status": "pending"
+        },
+        {
+          "path": "raw.baseSize",
+          "value": 15,
+          "confidence": "high",
+          "basis": "type scale fit base 15.0",
+          "status": "pending"
+        },
+        {
+          "path": "raw.spaceUnit",
+          "value": 4,
+          "confidence": "high",
+          "basis": "largest of 4/5/8 dividing most values ({'8': 0.22, '5': 0.18, '4': 0.42})",
+          "status": "pending"
+        },
+        {
+          "path": "dials.energy",
+          "value": 100,
+          "confidence": "medium",
+          "basis": "median duration 600.0ms -> multiplier 2.18 -> A4 anchors",
+          "status": "pending"
+        }
+      ],
+      "notes": [
+        "Accent #f5c26b is the reference's identity: carry its role and chroma level, not the hue; ask for the brand color.",
+        "Type sizes are hand-tuned (large residuals): keep the measured sizes as overrides rather than a ratio.",
+        "Typeface Barlow Condensed is not carried; pick an open face of the same classification (identity rule, spec 5.4). If you license it yourself, record it first (hook H-type and raw.fontLicence).",
+        "Brand presence is never inferred: it starts at 50 and is asked (LEVERS E2)."
+      ],
+      "status": "pending"
+    }
+  },
+  "taste": {},
+  "research": {},
+  "hashes": {
+    "DESIGN.md": "1ad2f6b20e0a3b50",
+    "PRODUCT.md": "7fcbf4b2d2d046e0"
+  },
+  "exports": {
+    "prefix": "ds",
+    "figmaPlan": "professional",
+    "tailwindReset": true
+  },
+  "locks": [
+    "raw.brandColor",
+    "raw.textFace",
+    "raw.displayFace",
+    "raw.gradients",
+    "principles"
+  ],
+  "standards": {
+    "house_version": null,
+    "applied": [],
+    "overridden": {},
+    "project": [],
+    "retired_seen": [],
+    "records": {},
+    "released": {},
+    "untouched": {},
+    "types": {}
+  },
+  "removed": [
+    {
+      "id": "R-01",
+      "what": "IBM Plex Mono typeface",
+      "instead": "Barlow Condensed",
+      "why": "owner, 2026-11-30: looked like a generic AI template, not an engineer's drawing sheet",
+      "date": "2026-12-01",
+      "pattern": "IBM Plex Mono",
+      "status": "removed",
+      "decision": "D-0025"
+    },
+    {
+      "id": "R-02",
+      "what": "Caveat handwriting typeface",
+      "instead": "Barlow Condensed italic",
+      "why": "owner, 2026-11-30: looked like a generic AI template, not an engineer's drawing sheet",
+      "date": "2026-12-01",
+      "pattern": "Caveat",
+      "status": "removed",
+      "decision": "D-0026"
+    },
+    {
+      "id": "R-03",
+      "what": "pill-shaped badges (e.g. Qualification tags)",
+      "instead": "plain text in ruled table cells",
+      "why": "owner, 2026-11-30: looked like a generic AI template, not an engineer's drawing sheet",
+      "date": "2026-12-01",
+      "pattern": "border-radius:\\s*(99|999|9999)px",
+      "status": "removed",
+      "decision": "D-0027"
+    },
+    {
+      "id": "R-04",
+      "what": "gradient-filled cards in the awards section",
+      "instead": "flat ruled record with amber title rules",
+      "why": "owner, 2026-11-30: looked like a generic AI template, not an engineer's drawing sheet",
+      "date": "2026-12-01",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0028"
+    },
+    {
+      "id": "R-05",
+      "what": "trophy and other decorative icons",
+      "instead": "emphasis by size and rules",
+      "why": "owner, 2026-11-30: looked like a generic AI template, not an engineer's drawing sheet",
+      "date": "2026-12-01",
+      "pattern": "🏆|trophy",
+      "status": "removed",
+      "decision": "D-0029"
+    },
+    {
+      "id": "R-06",
+      "what": "corner-bracket ornaments on boxes",
+      "instead": "plain 1 px frames",
+      "why": "owner, 2026-11-30: looked like a generic AI template, not an engineer's drawing sheet",
+      "date": "2026-12-01",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0030"
+    },
+    {
+      "id": "R-07",
+      "what": "skills / software section",
+      "instead": "projects speak for themselves",
+      "why": "owner does not want one",
+      "date": "2026-12-01",
+      "pattern": null,
+      "status": "removed",
+      "decision": "D-0031"
+    }
+  ]
+}

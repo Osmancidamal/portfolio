@@ -1,0 +1,10 @@
+# raw photo originals (717 MB); the site uses the compressed copies in assets/
+fotolar/
+
+# local Claude settings
+.claude/settings.local.json
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

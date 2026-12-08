@@ -21,6 +21,7 @@ body { overflow: hidden; }
 .bp text { font-family: var(--mono); fill: var(--line); }
 .bp .t { font-size: 34px; letter-spacing: 1.5px; }
 .bp .t.small { font-size: 26px; }
+.bp .t.hint { fill: var(--soft); letter-spacing: 3px; }
 .bp .t.big { font-size: 34px; font-weight: 500; }
 .bp .t.mail { font-size: 34px; letter-spacing: 1px; }   /* od-ignore: drawing units, e-mail under the name */
 .bp .t.head { font-size: 46px; font-weight: 600; letter-spacing: 2px; }   /* od-ignore: drawing units, box titles on the sheet */
@@ -413,3 +414,4 @@ body.pj-open .hud { display: none; }
 #stage.phone .ach-roles, #stage.phone .ach-internships { font-size: 52px; }   /* od-ignore: sheet units inside the SVG */
 body.phone .hud { top: auto; bottom: var(--ds-space-16); right: var(--ds-space-16); }   /* thumb reach, and clear of the name */
 #stage.phone #sheet > g:not(.vehicle) > text.t.small { font-size: 32px; }   /* od-ignore: drawing units, captions read on a phone */
+#stage.phone .t.hint { display: none; }   /* no room in the phone header; the Quick view button stays */

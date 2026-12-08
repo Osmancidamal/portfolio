@@ -449,7 +449,7 @@
           <span class="aw-sub">${esc(aw.headline.title)} — ${esc(aw.headline.event)}</span>
         </div>` : ''}
         <table class="aw-table">
-          <thead><tr><th>NO</th><th>AWARD</th><th class="aw-evh">EVENT</th><th>SEASON</th></tr></thead>
+          <thead><tr><th>NO</th><th>AWARD</th><th class="aw-evh">EVENT</th><th>DATE</th></tr></thead>
           <tbody>${(aw.list || []).map((x, k) => `
             <tr><td>${k + 1}</td><td>${esc(x.title)}</td><td class="aw-ev">${esc(x.event)}</td><td>${esc(x.season || aw.rowSeason || '')}</td></tr>`).join('')}
           </tbody>
@@ -1167,7 +1167,7 @@
 
     // 3. clouds roll in around the drawing (it soars above them), the page swaps in behind, then the clouds part
     page.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: 620, fill: 'both' });
-    cloudsIn(cx, cy, 600).then(() => cloudsOut(innerWidth / 2, innerHeight * 0.3, 1000));
+    cloudsIn(cx, cy, 600).then(() => cloudsOut(innerWidth / 2, innerHeight * 0.3, 1000)).catch(() => {});  // cancelled when the page closes early
 
     // 4. a scan line sweeps the hero as the drawing lands, then the content rises
     const scan = page.querySelector('.pj-scan');

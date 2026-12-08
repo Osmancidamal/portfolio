@@ -59,7 +59,7 @@ window.PROJECTS = {
     kicker: 'DRAWING 00 · AUTHOR',
     title: 'Osman Can Çıdamal',
     tagline: 'Rocketry · UAV · robotics · avionics',
-    summary: 'I study aircraft maintenance in İstanbul and build the electronics for rockets and drones. I started the flyIST rocket team, designed its flight computer, and led our drone team, Greylag, to the SUAS 2026 final in Tulsa.',
+    summary: 'I study aircraft maintenance in İstanbul and build rockets, UAVs and their flight electronics. I like taking a system from a drawing or a circuit board to a real test, then improving it from what the data shows. I started the flyIST rocket team and led our drone team, Greylag, to the SUAS 2026 final in Tulsa.',
     heroH: 0.28,   // isim için daha kısa üst alan (ekran yüksekliğinin oranı)
     cover: { src: 'assets/about/launch-pad.webp', alt: 'Osman Can Çıdamal beside the L1256 rocket on its launch rail', pos: 'center 55%' },
     links: [
@@ -73,17 +73,17 @@ window.PROJECTS = {
     ],
     stats: [
       { label: 'SCHOOL', value: 'İSTMTAL · Aircraft Maintenance · final year' },
-      { label: 'AVERAGE', value: '86 / 100 · 88.7 in 11th grade' },
+      { label: 'AVERAGE', value: '86 / 100' },
       { label: 'COURSEWORK', value: 'Aircraft materials · equipment workshop' },
       { label: 'BASED IN', value: 'İstanbul, Türkiye' },
       { label: 'TEAMS', value: 'flyIST (founder) · Greylag UAV · robotIST' },
       { label: 'ROLES', value: 'Captain · flight computer · computer vision · autonomous code' },
-      { label: 'INTERNSHIPS', value: '4 · about 10 hours a day in hangars' },
+      { label: 'INTERNSHIPS', value: '4 · summers of 2024, 2025 and 2026' },
       { label: 'TEACHING', value: 'FPV / drone instructor, T3 Foundation · VEX referee and mentor, 2024–25' },
       { label: 'WORK', value: 'FPV drone builds and radio firmware for customers' },
       { label: 'CERTIFICATES', value: 'FPV drone instructor · Roketsan Rocket Training Program' },
       { label: 'WANT TO STUDY', value: 'Electrical and electronics · mechatronics · aerospace' },
-      { label: 'LANGUAGES', value: 'Turkish (native) · English (B2), preparing for the Duolingo English Test' }
+      { label: 'LANGUAGES', value: 'Turkish (native) · English (B2+), preparing for the Duolingo English Test' }
     ],
     statsNote: '',
     role: [],
@@ -193,8 +193,10 @@ window.PROJECTS = {
     statsNote: 'Length, mass, stability and CG / CP from the OpenRocket design. Apogee, velocity and acceleration from the flight telemetry.',
 
     role: [
-      'TODO What exactly did you do on this project? (e.g. designed the avionics bay, ran the fin analysis)',
-      'TODO Which tools did you use? (OpenRocket, CAD software, soldering, 3D printing…)'
+      'Founded the team and led it as captain',
+      'Designed the rocket in OpenRocket: layout, mass and stability',
+      'Designed the flight computer and wrote the code that opens the parachutes',
+      'Tested that code in Python on recorded flight data, with sensor errors added on purpose'
     ],
 
     log: [
@@ -409,15 +411,15 @@ window.PROJECTS = {
     // Ödüller (VRC Over Under). "headline" en üstte büyük gösterilir.
     awards: {
       season: 'VRC OVER UNDER · 2023–24',
-      rowSeason: 'Over Under 2023–24',   // tablodaki SEASON sütunu; farklıysa satıra season: '...' ekle
+      rowSeason: '2023–24',   // tablodaki DATE sütunu; satırda season: 'Oct 2023' varsa o yazılır
       headline: { big: 'Türkiye National Champions', title: 'Tournament Champions', event: 'VEX Türkiye National Final', badge: 'NATIONAL TITLE · 2024', qualification: true },
       list: [
-        { title: 'Excellence Award', event: 'VEX Istanbul Tournament', qualification: true },
-        { title: 'Excellence Award', event: 'VEX Istanbul Tournament', qualification: true },
-        { title: 'Robot Skills Champion', event: 'VEX Robotics Türkiye VRC Open', qualification: true },
-        { title: 'Robot Skills Champion', event: 'VEX Istanbul Tournament', qualification: true },
-        { title: 'Robot Skills Champion', event: 'VEX Istanbul Tournament', qualification: true },
-        { title: 'Robot Skills 2nd Place', event: 'VEX Istanbul Tournament', qualification: false }
+        { title: 'Excellence Award', event: 'VEX İstanbul Tournament', season: 'Oct 2023', qualification: true },
+        { title: 'Robot Skills Champion · 194 pts', event: 'VEX İstanbul Tournament', season: 'Oct 2023', qualification: true },
+        { title: 'Excellence Award', event: 'VEX İstanbul Tournament', season: 'Nov 2023', qualification: true },
+        { title: 'Robot Skills 2nd Place', event: 'VEX İstanbul Tournament', season: 'Nov 2023', qualification: false },
+        { title: 'Robot Skills Champion · 291 pts', event: 'VEX İstanbul Tournament', season: 'Feb 2024', qualification: true },
+        { title: 'Robot Skills Champion', event: 'VEX Robotics Türkiye VRC Open', qualification: true }
       ]
     },
     // Çizimdeki 1–7 numaralı balonlarla aynı sırada
@@ -431,7 +433,7 @@ window.PROJECTS = {
       'V5 Brain'
     ],
     statsNote: 'Side view traced from photos, so it is not to scale. TODO: add real dimensions and motor count.',
-    role: ['TODO What exactly did you do on this robot? (design, build, programming, driving…)'],
+    role: ['Wrote the autonomous routines in C++', 'Mechanical support on the build'],
     log: [
       { date: 'TODO Date', title: 'TODO First entry — e.g. Why we added the hinged arm', todo: true,
         problem: 'TODO', tried: 'TODO', result: 'TODO', learned: 'TODO' }
@@ -479,7 +481,7 @@ window.PROJECTS = {
       { label: 'POWER', value: 'MP1584 DC-DC converter' },
       { label: 'SERIAL', value: 'MAX3232 · RS-232' }
     ],
-    statsNote: 'Read from the PCB layout and photos. TODO: check the module names, add board size, layer count and supply voltage.',
+    statsNote: 'Parts read from the PCB layout and photos of the first version (V1).',
     // Çizimdeki 1–9 numaralı balonlarla aynı sırada
     parts: [
       'Microcontroller module (ATmega2560)',
@@ -493,9 +495,9 @@ window.PROJECTS = {
       'RS-232 level shifter (MAX3232)'
     ],
     role: [
-      'TODO What exactly did you do? (e.g. drew the schematic, routed the PCB in EasyEDA, soldered and tested it)',
-      'TODO What does the flight software do? (sensor fusion, apogee detection, telemetry packet format…)',
-      'TODO Which tools did you use?'
+      'Designed the board',
+      'Wrote the code that finds the top of the flight and opens the parachute',
+      'Tested it in Python on recorded flight data before it flew'
     ],
     details: [
       { src: 'assets/aviyonik/pcb-main.webp', ratio: '9 / 16', fit: 'contain', caption: 'Flight computer PCB layout', alt: 'PCB layout of the flight computer board, red copper on a dark background' },

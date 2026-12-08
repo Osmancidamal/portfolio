@@ -86,8 +86,8 @@ body { overflow: hidden; }
 .ach .win .node::after { background: var(--amber); }
 .ach .new-yr .yr, .ach .new-yr .ev { border-top: 2px solid rgba(156, 196, 236, .4); }   /* od-ignore: sheet units, thin rule at full view */
 /* section sizes: competitions read first, certificates are a footnote */
-.ach-competitions { font-size: 60px; }   /* od-ignore: sheet units inside the SVG, not screen px */
-.ach-roles, .ach-internships { font-size: 48px; }   /* od-ignore: sheet units inside the SVG, not screen px */
+.ach-competitions { font-size: 56px; }   /* od-ignore: sheet units inside the SVG, not screen px */
+.ach-roles, .ach-internships { font-size: 44px; }   /* od-ignore: sheet units inside the SVG, not screen px */
 .ach-certificates { font-size: 38px; }   /* od-ignore: sheet units inside the SVG, not screen px */
 .ach-competitions .tl li, .ach-internships .tl li { grid-template-columns: 130px 28px 1fr; }   /* od-ignore: sheet units inside the SVG, not screen px */
 .ach .no-yr li { grid-template-columns: 28px 1fr; }   /* no years in the group: no year column (od-ignore: sheet units inside the SVG, not screen px) */

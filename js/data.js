@@ -22,12 +22,12 @@ window.SITE = {
   achievements: {
     competitions: [
       // month: etkinliğin yapıldığı ay (İngilizce, 3 harf). Ay varsa yıl, grubun başında başlık olur.
-      { year: '2026', month: 'Sep', title: 'SUAS Student UAS, Tulsa — Finalist · team captain' },
-      { year: '2026', month: 'Apr', title: 'MRO Americas · AMC, Orlando — Invited finalist' },
-      { year: '2026', month: 'Feb', title: 'Zero Robotics · NASA and MIT — Finalist from Türkiye · competed at MIT' },
+      { year: '2026', month: 'Sep', title: 'SUAS Student UAS, Tulsa — Finalist · 4th in high school · captain' },
+      { year: '2026', month: 'Apr', title: 'AMC Orlando — Erasmus+ selection · electronics events' },
+      { year: '2026', month: 'Feb', title: 'MIT Zero Robotics — World finalist · only team from Türkiye' },
       { year: '2025', month: 'Oct', title: 'NASA Space Apps, Kocaeli — Hackathon · 1st place · global nominee' },
-      { year: '2025', month: 'Sep', title: 'TEKNOFEST Rocket Competition — High school · Finalist · 7th place' },
-      { year: '2025', month: 'Sep', title: 'TEKNOFEST UAV Competition — Finalist' },
+      { year: '2025', month: 'Sep', title: 'TEKNOFEST Rocket Competition — Finalist · record for altitude accuracy' },
+      { year: '2025', month: 'Sep', title: 'TEKNOFEST Fixed-Wing UAV — Finalist · competition speed record' },
       { year: '2024', month: 'Apr', title: 'VEX World Championship — Dallas, Texas · competed' },
       { year: '2024', month: 'Mar', title: 'VEX Türkiye National Final — Tournament Champions · team 34100A' },
       { year: '2024', month: 'Feb', title: 'VEX İstanbul Tournament — Robot Skills Champion · 291 pts' },
@@ -36,19 +36,19 @@ window.SITE = {
     ],
     // Stajlar: paftada ayrı INTERNSHIPS kutusunda. 'Şirket — Görev · Şehir, Ülke'. url: şirketin sitesi (başlığa tıklayınca açılır).
     internships: [
-      { year: '2026', month: 'Aug–Sep', title: 'Varia Aircraft Maintenance Hangar — Aircraft maintenance intern · Vantaa, Finland', url: 'https://varia.vantaa.fi' },
-      { year: '2026', month: 'Jun–Aug', title: 'TUSAŞ · Turkish Aerospace — Avionics intern · Ankara, Türkiye', url: 'https://www.tusas.com' },
-      { year: '2025', month: 'Jun–Aug', title: 'Turkish Technic · THY Teknik — Avionics intern · İstanbul, Türkiye', url: 'https://www.turkishtechnic.com' },
-      { year: '2024', month: 'Jul–Aug', title: 'Genel Havacılık A.Ş. · Sabiha Gökçen — Business-jet avionics intern · İstanbul, Türkiye', url: 'https://www.genelhavacilik.com.tr/' }
+      { year: '2026', month: 'Aug–Sep', title: 'Vantaa Vocational College Varia — Maintenance intern · selected by exam · Vantaa, Finland', url: 'https://varia.vantaa.fi' },
+      { year: '2026', month: 'Jul–Aug', title: 'TUSAŞ · Turkish Aerospace — Aircraft electronics intern · Ankara, Türkiye', url: 'https://www.tusas.com' },
+      { year: '2025', month: 'Aug', title: 'Turkish Technic · THY Teknik — Maintenance intern · İstanbul, Türkiye', url: 'https://www.turkishtechnic.com' },
+      { year: '2024', month: 'Jul–Aug', title: 'Genel Havacılık A.Ş. · Sabiha Gökçen — Maintenance intern, private jets · İstanbul, Türkiye', url: 'https://www.genelhavacilik.com.tr/' }
     ],
     roles: [
-      { year: '2023–26', title: 'Greylag UAV Team — Captain · design · electronics · pilot' },
-      { year: '2023–26', title: 'flyIST Rocket Team — Founder and captain · avionics and design lead' },
-      { year: '2022–24', title: 'robotIST · VEX 34100A — Autonomous code lead · mechanical support' }
+      { year: '2023–26', title: 'Greylag UAV Team — Captain · design lead · pilot' },
+      { year: '2022–25', title: 'flyIST Rocket Team — Founder and captain · avionics lead' },
+      { year: '2022–24', title: 'robotIST · VEX 34100A — Autonomous software lead' }
     ],
     certificates: [
-      { year: '', title: 'FPV Drone Instructor — Certificate' },
-      { year: '', title: 'Sounding Rocket Competition Training Program — Roketsan · certificate' }
+      { year: '', title: 'T3 Foundation — FPV instructor program · 2026' },
+      { year: '', title: 'Roketsan Academy — Rocket training program · 2024' }
     ]
   }
 };
@@ -59,31 +59,33 @@ window.PROJECTS = {
     kicker: 'DRAWING 00 · AUTHOR',
     title: 'Osman Can Çıdamal',
     tagline: 'Rocketry · UAV · robotics · avionics',
-    summary: 'I study aircraft maintenance in İstanbul and build rockets, UAVs and their flight electronics. I like taking a system from a drawing or a circuit board to a real test, then improving it from what the data shows. I started the flyIST rocket team and led our drone team, Greylag, to the SUAS 2026 final in Tulsa.',
+    summary: 'I study aircraft electronics in İstanbul and build rockets, UAVs and their flight electronics. I like taking a system from a drawing or a circuit board to a real test, then improving it from what the data shows. I started the flyIST rocket team and led our drone team, Greylag, to the SUAS 2026 final in Tulsa.',
     heroH: 0.28,   // isim için daha kısa üst alan (ekran yüksekliğinin oranı)
     cover: { src: 'assets/about/launch-pad.webp', alt: 'Osman Can Çıdamal beside the L1256 rocket on its launch rail', pos: 'center 55%' },
     links: [
       { label: 'E-mail', url: 'mailto:osmancidamal5@gmail.com' },
       { label: 'CV (PDF)', url: '' },      // CV dosyası: örnek 'assets/about/cv.pdf'
-      { label: 'LinkedIn', url: '' }
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/osman-can-%C3%A7idamal-36823030b' }
     ],
     video: null,
     photos: [
       { src: 'assets/about/launch-pad.webp', alt: 'Osman Can Çıdamal in a blue lab coat and safety glasses beside the L1256 rocket on its launch rail', caption: 'At the launch rail with our L1256 rocket, TEKNOFEST 2025' }
     ],
     stats: [
-      { label: 'SCHOOL', value: 'İSTMTAL · Aircraft Maintenance · final year' },
+      { label: 'SCHOOL', value: 'İstanbul Airport Vocational and Technical Anatolian High School · Aircraft Electronics · graduating June 2027' },
       { label: 'AVERAGE', value: '86 / 100' },
       { label: 'COURSEWORK', value: 'Aircraft materials · equipment workshop' },
       { label: 'BASED IN', value: 'İstanbul, Türkiye' },
       { label: 'TEAMS', value: 'flyIST (founder) · Greylag UAV · robotIST' },
-      { label: 'ROLES', value: 'Captain · flight computer · computer vision · autonomous code' },
+      { label: 'ROLES', value: 'Captain · aerodynamic and structural design · avionics · autonomous software' },
       { label: 'INTERNSHIPS', value: '4 · summers of 2024, 2025 and 2026' },
-      { label: 'TEACHING', value: 'FPV / drone instructor, T3 Foundation · VEX referee and mentor, 2024–25' },
+      { label: 'TEACHING', value: 'FPV drone instructor, T3 Foundation, since Oct 2026 · VEX volunteer referee, 2024–25' },
       { label: 'WORK', value: 'FPV drone builds and radio firmware for customers' },
-      { label: 'CERTIFICATES', value: 'FPV drone instructor · Roketsan Rocket Training Program' },
+      { label: 'TRAINING', value: 'T3 Foundation FPV Drone Instructor Program, 2026 · Roketsan Academy Rocket Competition Program, 2024' },
+      { label: 'SOFTWARE', value: 'C++ · Python · Arduino · KiCad · EasyEDA' },
+      { label: 'CAD AND UAV', value: 'CATIA V5 · Fusion 360 · AutoCAD · XFLR5 · ArduPilot · Pixhawk · NVIDIA Jetson · YOLO' },
       { label: 'WANT TO STUDY', value: 'Electrical and electronics · mechatronics · aerospace' },
-      { label: 'LANGUAGES', value: 'Turkish (native) · English (B2+), preparing for the Duolingo English Test' }
+      { label: 'LANGUAGES', value: 'Turkish (native) · English (B2+)' }
     ],
     statsNote: '',
     role: [],
@@ -99,7 +101,7 @@ window.PROJECTS = {
       { label: 'YouTube', url: 'https://www.youtube.com/@flyISTRocketTeam/videos' },
       { label: 'Instagram', url: 'https://www.instagram.com/flyistmtal/' }
     ],
-    summary: 'The rocket my team flew at TEKNOFEST 2025. It reached 2594 m, 2 m from the altitude we had simulated, and we finished as finalists, 7th among high-school teams.',
+    summary: 'Our first rocket, flown at TEKNOFEST 2025. It reached 2594 m, 2 m from the simulated altitude, and set the competition record for altitude accuracy. We finished as finalists.',
 
     video: {
       youtube: '',      // YouTube linkindeki kimlik, örnek: 'dQw4w9WgXcQ'
@@ -193,7 +195,7 @@ window.PROJECTS = {
     statsNote: 'Length, mass, stability and CG / CP from the OpenRocket design. Apogee, velocity and acceleration from the flight telemetry.',
 
     role: [
-      'Founded the team and led it as captain',
+      "Founded my school's first rocket team, led it as captain and found its sponsors",
       'Designed the rocket in OpenRocket: layout, mass and stability',
       'Designed the flight computer and wrote the code that opens the parachutes',
       'Tested that code in Python on recorded flight data, with sensor errors added on purpose'
@@ -230,7 +232,7 @@ window.PROJECTS = {
       { label: 'YouTube', url: 'https://www.youtube.com/@Greylag%C4%B0HA/videos' },
       { label: 'Instagram', url: 'https://www.instagram.com/greylag.iha/' }
     ],
-    summary: 'A fixed-wing drone that sends live video to the ground and drops two half-kilogram payloads. It took us to the TEKNOFEST 2025 UAV final.',
+    summary: 'A fixed-wing drone that sends live video to the ground and drops two half-kilogram payloads. It took us to the TEKNOFEST 2025 fixed-wing UAV final, where it set the competition speed record.',
     video: null,
     photos: [
       { src: 'assets/iha1/pilot.webp', alt: 'A pilot with FPV goggles and a transmitter behind LAG-3, in front of the TEKNOFEST UAV competition banner', caption: 'LAG-3 and its pilot at the TEKNOFEST 2025 UAV competition' }
@@ -268,7 +270,7 @@ window.PROJECTS = {
       { label: 'TEKNOFEST 2025', value: 'Finalist' }
     ],
     statsNote: 'Dimensions from the technical drawing (mm). TODO: add weight, motor, battery and flight time.',
-    role: ['Team captain', 'Aerodynamic and structural design in CAD, analysed in XFLR5', 'Electronics and flight controller set-up', 'Pilot'],
+    role: ['Team captain', 'Aerodynamic and structural design lead: CAD, checked in XFLR5', 'Electronics and flight controller set-up', 'Pilot'],
     log: [
       { date: 'TODO Date', title: 'TODO First entry — e.g. First flight test', todo: true,
         problem: 'TODO', tried: 'TODO', result: 'TODO', learned: 'TODO' }
@@ -312,7 +314,7 @@ window.PROJECTS = {
       { label: 'VIDEO', value: 'DJI unit' }
     ],
     statsNote: 'Dimensions from the technical drawing (mm). TODO: add weight, motor, battery and flight time.',
-    role: ['Team captain', 'Aerodynamic and structural design in CAD, analysed in XFLR5', 'Electronics and flight controller set-up', 'Pilot'],
+    role: ['Team captain', 'Aerodynamic and structural design lead: CAD, checked in XFLR5', 'Led the carbon-fibre composite manufacture', 'Pilot'],
     log: [
       { date: 'TODO Date', title: 'TODO First entry — e.g. First flight test', todo: true,
         problem: 'TODO', tried: 'TODO', result: 'TODO', learned: 'TODO' }
@@ -326,7 +328,7 @@ window.PROJECTS = {
       { label: 'YouTube', url: 'https://www.youtube.com/@Greylag%C4%B0HA/videos' },
       { label: 'Instagram', url: 'https://www.instagram.com/greylag.iha/' }
     ],
-    summary: 'A four-rotor drone that flies a search-and-delivery mission by itself: it maps an area, finds a mannequin and a tent, and lowers a package to each. We took it to the SUAS 2026 final in Tulsa.',
+    summary: 'A four-rotor drone that flies a search-and-delivery mission by itself: it maps an area, finds a mannequin and a tent, and lowers a package to each. We took it to the SUAS 2026 final in Tulsa and placed 4th among high-school teams.',
     video: null,
     photos: [
       { src: 'assets/iha3/hover.webp', alt: 'LAG-X hovering with a water bottle and a second payload hanging under it, its pilot beside it', caption: 'Hovering with both payloads during a test flight' }
@@ -368,7 +370,7 @@ window.PROJECTS = {
       { label: 'DELIVERY', value: 'Own winch mechanisms' }
     ],
     statsNote: 'Dimensions from the technical drawing (mm). TODO: add weight, motor, battery and flight time.',
-    role: ['TODO What exactly did you do on this UAV?'],
+    role: ['Team captain', 'Co-developed the object detection: YOLO on an NVIDIA Jetson', 'Assembled the drone on site in Tulsa and restored its lost telemetry link'],
     log: [
       { date: 'TODO Date', title: 'TODO First entry — e.g. First flight test', todo: true,
         problem: 'TODO', tried: 'TODO', result: 'TODO', learned: 'TODO' }
@@ -389,7 +391,7 @@ window.PROJECTS = {
     links: [
       { label: 'Instagram', url: 'https://www.instagram.com/robot.ist/' }
     ],
-    summary: 'The VEX robot that won the 2024 Türkiye National Final and took us to the World Championship in Dallas. I wrote its autonomous code.',
+    summary: 'The VEX robot that won the 2024 Türkiye National Final and took us to the World Championship in Dallas. I led its autonomous software.',
     video: { youtube: '', src: '', caption: '' },
     photos: [
       { src: 'assets/robot/robot-34.webp', alt: 'Robot 34100A seen from the front corner', caption: 'Arm folded down, with the rubber-band intake roller at the front.' },
@@ -433,7 +435,7 @@ window.PROJECTS = {
       'V5 Brain'
     ],
     statsNote: 'Side view traced from photos, so it is not to scale. TODO: add real dimensions and motor count.',
-    role: ['Wrote the autonomous routines in C++', 'Mechanical support on the build'],
+    role: ['Autonomous software lead: wrote the autonomous routines in C++'],
     log: [
       { date: 'TODO Date', title: 'TODO First entry — e.g. Why we added the hinged arm', todo: true,
         problem: 'TODO', tried: 'TODO', result: 'TODO', learned: 'TODO' }

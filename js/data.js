@@ -26,7 +26,7 @@ window.SITE = {
       { year: '2026', month: 'Apr', title: 'AMC Orlando — Erasmus+ selection · electronics events' },
       { year: '2026', month: 'Feb', title: 'MIT Zero Robotics — World finalist · only team from Türkiye' },
       { year: '2025', month: 'Oct', title: 'NASA Space Apps, Kocaeli — Hackathon · 1st place · global nominee' },
-      { year: '2025', month: 'Sep', title: 'TEKNOFEST Rocket Competition — Finalist · record for altitude accuracy' },
+      { year: '2025', month: 'Sep', title: 'TEKNOFEST Rocket Competition — Finalist · 7th in high school · altitude-accuracy record' },
       { year: '2025', month: 'Sep', title: 'TEKNOFEST Fixed-Wing UAV — Finalist · competition speed record' },
       { year: '2024', month: 'Apr', title: 'VEX World Championship — Dallas, Texas · competed' },
       { year: '2024', month: 'Mar', title: 'VEX Türkiye National Final — Tournament Champions · team 34100A' },
@@ -101,7 +101,7 @@ window.PROJECTS = {
       { label: 'YouTube', url: 'https://www.youtube.com/@flyISTRocketTeam/videos' },
       { label: 'Instagram', url: 'https://www.instagram.com/flyistmtal/' }
     ],
-    summary: 'Our first rocket, flown at TEKNOFEST 2025. It reached 2594 m, 2 m from the simulated altitude, and set the competition record for altitude accuracy. We finished as finalists.',
+    summary: 'Our first rocket, flown at TEKNOFEST 2025. It reached 2594 m, 2 m from the simulated altitude, and set the competition record for altitude accuracy. We finished as finalists, 7th among high-school teams.',
 
     video: {
       youtube: '',      // YouTube linkindeki kimlik, örnek: 'dQw4w9WgXcQ'

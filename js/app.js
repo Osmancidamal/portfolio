@@ -97,28 +97,30 @@
   const CONTENT = { x: 190, y: 170, w: 3820, h: 2810 };   // everything inside the border
   const MARGIN = 130;                                      // room for the border band
   let VIEW = { x: 0, y: 0, w: 4200, h: 3150 };
-  function drawBorder({ x, y, w, h }) {
-    const cols = Math.max(4, Math.round(w / 520)), rows = Math.max(3, Math.round(h / 480));
-    const cw = (w - 200) / cols, rh = (h - 200) / rows;
+  function drawBorder({ x, y, w, h }, bs = 1) {   // bs: band scale (thinner border band on phones)
+    const o = 40 * bs, I = 100 * bs;
+    const cols = Math.max(bs < 1 ? 2 : 4, Math.round(w / 520)), rows = Math.max(3, Math.round(h / 480));
+    const cw = (w - 2 * I) / cols, rh = (h - 2 * I) / rows;
     let d = '', tx = '';
     for (let k = 1; k < cols; k++) {
-      const X = x + 100 + k * cw;
-      d += `M${X} ${y + 40}V${y + 100} M${X} ${y + h - 100}V${y + h - 40} `;
+      const X = x + I + k * cw;
+      d += `M${X} ${y + o}V${y + I} M${X} ${y + h - I}V${y + h - o} `;
     }
     for (let k = 1; k < rows; k++) {
-      const Y = y + 100 + k * rh;
-      d += `M${x + 40} ${Y}H${x + 100} M${x + w - 100} ${Y}H${x + w - 40} `;
+      const Y = y + I + k * rh;
+      d += `M${x + o} ${Y}H${x + I} M${x + w - I} ${Y}H${x + w - o} `;
     }
+    const tm = (o + I) / 2;                          // middle of the band, where the letters sit
     for (let k = 0; k < cols; k++) {
-      const X = x + 100 + (k + 0.5) * cw;
-      tx += `<text x="${X}" y="${y + 82}">${k + 1}</text><text x="${X}" y="${y + h - 58}">${k + 1}</text>`;
+      const X = x + I + (k + 0.5) * cw;
+      tx += `<text x="${X}" y="${y + tm + 12 * bs}">${k + 1}</text><text x="${X}" y="${y + h - tm + 12 * bs}">${k + 1}</text>`;
     }
     for (let k = 0; k < rows; k++) {
-      const Y = y + 100 + (k + 0.5) * rh + 9, L = String.fromCharCode(65 + k);
-      tx += `<text x="${x + 70}" y="${Y}">${L}</text><text x="${x + w - 70}" y="${Y}">${L}</text>`;
+      const Y = y + I + (k + 0.5) * rh + 9 * bs, L = String.fromCharCode(65 + (k % 26));
+      tx += `<text x="${x + tm}" y="${Y}">${L}</text><text x="${x + w - tm}" y="${Y}">${L}</text>`;
     }
-    border.innerHTML = `<rect x="${x + 40}" y="${y + 40}" width="${w - 80}" height="${h - 80}"/>`
-      + `<rect x="${x + 100}" y="${y + 100}" width="${w - 200}" height="${h - 200}"/><path d="${d}"/>`;
+    border.innerHTML = `<rect x="${x + o}" y="${y + o}" width="${w - 2 * o}" height="${h - 2 * o}"/>`
+      + `<rect x="${x + I}" y="${y + I}" width="${w - 2 * I}" height="${h - 2 * I}"/><path d="${d}"/>`;
     refs.innerHTML = tx;
     border.querySelectorAll('rect, path').forEach((el) => el.setAttribute('pathLength', '1'));
   }
@@ -133,7 +135,7 @@
     if (el.closest('foreignObject') && el.tagName !== 'foreignObject') return;
     let b; try { b = el.getBBox(); } catch (e) { return; }
     const item = { el, tf: el.getAttribute('transform') || '' };
-    if (el.tagName === 'foreignObject') { item.kind = 'fo'; item.x = +el.getAttribute('x'); item.w = +el.getAttribute('width'); }
+    if (el.tagName === 'foreignObject') { item.kind = 'fo'; item.x = +el.getAttribute('x'); item.y0 = +el.getAttribute('y'); item.h0 = +el.getAttribute('height'); item.w = +el.getAttribute('width'); }
     else if (el.dataset.ax) { item.kind = 'move'; item.ax = +el.dataset.ax; }   // moves with another element (the e-mail with the name)
     else if (el.tagName === 'text') {
       const a = getComputedStyle(el).textAnchor;
@@ -164,8 +166,147 @@
       if (tf.trim()) it.el.setAttribute('transform', tf.trim()); else it.el.removeAttribute('transform');
     });
   }
+  /* ---------- phones: the same sheet, its boxes stacked in one column ----------
+     Each box keeps its drawing and lettering at a readable size; frames stretch to the column and the
+     wide rocket box shrinks its drawing to fit. It stays one SVG, so tapping and the flight still work. */
+  const COL = 1000, MPAD = 70;   // column width and border band on phones, sheet units
+  const BOXES = [                // source boxes, in the order they stack on a phone
+    { x: 200, y: 170, w: 2700, h: 260, header: true },
+    { x: 220, y: 440, w: 2680, h: 960 },      // DRAWING 01 rocket
+    { x: 220, y: 1480, w: 860, h: 640 },      // DRAWING 02 LAG-3
+    { x: 1130, y: 1480, w: 860, h: 640 },     // DRAWING 03 LAG-4
+    { x: 2040, y: 1480, w: 860, h: 640 },     // DRAWING 04 LAG-X
+    { x: 990, y: 2190, w: 890, h: 770 },      // DRAWING 06 flight computers
+    { x: 220, y: 2190, w: 720, h: 770 },      // DRAWING 05 robot
+    { x: 1930, y: 2190, w: 970, h: 770 },     // internships
+    { x: 2980, y: 180, w: 1000, h: 2780 }     // achievements
+  ];
+  const isPhone = () => innerWidth < 600 || (innerWidth < 900 && innerHeight > innerWidth * 1.1);
+  const author = svg.querySelector('.author');
+  const cue = author && author.querySelector('.cue');
+  const mailText = svg.querySelector('#mail-link text');
+  let phone = false, hiddenOnPhone = [];
+  const STRIP_H = 110;                                  // one row of the rocket key-number strip on a phone (80 on the sheet)
+  const clampI = (i) => Math.max(0, Math.min(3, i));
+  const stripPath = svg.querySelector('.strip path');
+  const stripD = stripPath && stripPath.getAttribute('d');
+
+  function sheetBox(it) {          // bounding box in sheet units, through the element's own transform
+    const el = it.el;
+    if (it.kind === 'fo') return { x: it.x, y: it.y0, w: it.w, h: +el.getAttribute('height') };
+    const b = el.getBBox(), tl = el.transform.baseVal.consolidate();
+    const m = tl ? tl.matrix : { a: 1, d: 1, e: 0, f: 0 };
+    return { x: m.a * b.x + m.e, y: m.d * b.y + m.f, w: m.a * b.width, h: m.d * b.height };
+  }
+  function resetPhone() {
+    layout.forEach((it) => { if (it.kind === 'fo') { it.el.setAttribute('y', it.y0); it.el.setAttribute('height', it.h0); } });
+    hiddenOnPhone.forEach((el) => { el.style.display = ''; });
+    hiddenOnPhone = [];
+    if (cue) cue.removeAttribute('transform');
+    if (stripPath) stripPath.setAttribute('d', stripD);
+  }
+  // header: the name block scaled to the column, the e-mail and "about me" on a line under it
+  function layoutHeader(Y) {
+    const tw = Math.max(...[...author.querySelectorAll('.title, .sub')].map((t) => t.getBBox().width));
+    const fa = Math.min(1, (COL - 20) / tw);
+    author.setAttribute('transform', `translate(0 ${Y}) scale(${fa}) translate(-200 -170)`);
+    const line = 470;                                  // baseline of the e-mail line, in header units
+    if (cue) {
+      const cw = cue.getBBox().width;
+      cue.setAttribute('transform', `translate(${200 + (COL - 10) / fa - cw - 1215} ${line - 290})`);
+    }
+    if (mailText) {
+      const mb = mailText.getBBox();
+      mailText.setAttribute('transform', `translate(${22 - 1300} ${Y + (line - 170) * fa - 384})`);
+      mb.width > COL * 0.6 && mailText.setAttribute('transform', mailText.getAttribute('transform') + ` translate(1300 384) scale(${(COL * 0.6) / mb.width}) translate(-1300 -384)`);
+    }
+    return (line - 170) * fa + 40;
+  }
+  function applyPhone() {
+    const groups = BOXES.map(() => []);
+    layout.forEach((it) => {
+      if (it.el === author || it.el === mailText) return;
+      const b = sheetBox(it), cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+      const k = BOXES.findIndex((R) => cx >= R.x - 10 && cx <= R.x + R.w + 10 && cy >= R.y - 10 && cy <= R.y + R.h + 10);
+      if (k >= 0) groups[k].push({ it, b });
+    });
+    let Y = 0;
+    BOXES.forEach((R, k) => {
+      if (R.header) { Y += layoutHeader(Y); return; }
+      const list = groups[k];
+      const veh = list.find((g) => g.it.el.matches('.vehicle'));
+      const fv = veh ? Math.min(1, (COL - 80) / veh.b.w) : 1;          // the rocket shrinks, the rest stay 1:1
+      const hasStrip = list.some((g) => g.it.el.closest('.strip'));
+      // lists in a foreignObject grow with the bigger phone lettering: the box grows with them
+      const fo = list.find((g) => g.it.kind === 'fo');
+      const grow = fo ? Math.max(0, fo.it.el.firstElementChild.scrollHeight + 10 - fo.it.h0) : 0;
+      if (fo) fo.it.el.setAttribute('height', fo.it.h0 + grow);
+      // a shrunk drawing (the rocket) gives back its empty space: drawing, a gap, then the bottom band
+      const Hm = fv < 1 && veh
+        ? (veh.b.y - R.y) + veh.b.h * fv + 60 + (R.y + R.h - 1300) + (hasStrip ? 2 * STRIP_H - 80 : 0)
+        : R.h - (veh ? veh.b.h * (1 - fv) : 0) + (hasStrip ? 2 * STRIP_H - 80 : 0) + grow;
+      const Rcx = R.x + R.w / 2;
+      // top half keeps its distance to the box top, bottom half its distance to the box bottom
+      const mapY = (y) => (y - R.y <= R.h / 2 ? Y + (y - R.y) : Y + Hm - (R.y + R.h - y));
+      const stripTop = mapY(1300) - (2 * STRIP_H - 80);         // the key-number strip grows upwards into two rows
+      list.forEach(({ it, b }) => {
+        const el = it.el;
+        let t;
+        if (el.closest('.strip')) {                    // rocket key numbers: one row of four becomes 2 × 2
+          if (el.tagName === 'path') {
+            const L = 40, Rr = COL - 40, M = COL / 2, T = stripTop, B = stripTop + 2 * STRIP_H;
+            el.setAttribute('d', `M${L} ${T} H${Rr} V${B} H${L} Z M${M} ${T} V${B} M${L} ${T + STRIP_H} H${Rr}`);
+            return;
+          }
+          const i = clampI(Math.round((it.ax - 280) / 650)), col = i % 2, row = i >> 1;
+          const nx = 60 + col * (COL / 2 - 40), ny = stripTop + row * STRIP_H + (b.y - 1300) * (STRIP_H / 80) + 12;
+          const s = Math.min(1, (COL / 2 - 70) / b.w);
+          t = `translate(${nx} ${ny}) scale(${s}) translate(${-it.ax} ${-b.y})`;
+          el.setAttribute('transform', `${t} ${it.tf}`.trim());
+          return;
+        }
+        if (it.kind === 'fo') { el.setAttribute('x', it.x - R.x); el.setAttribute('y', mapY(it.y0)); return; }
+        if (el.matches('.vehicle')) {
+          const vcx = b.x + b.w / 2;
+          t = `translate(${COL / 2 + (vcx - Rcx) * fv} ${Y + (b.y - R.y)}) scale(${fv}) translate(${-vcx} ${-b.y})`;
+        } else if (it.kind === 'scale') {
+          const kx = COL / R.w;
+          t = b.h > R.h * 0.8
+            ? `translate(0 ${Y}) scale(${kx} ${Hm / R.h}) translate(${-R.x} ${-R.y})`
+            : `translate(0 ${mapY(b.y)}) scale(${kx} 1) translate(${-R.x} ${-b.y})`;
+        } else {
+          const a = el.tagName === 'text' ? getComputedStyle(el).textAnchor : 'middle';
+          if (a === 'end' && R.w > COL) { el.style.display = 'none'; hiddenOnPhone.push(el); return; }   // no room beside the title
+          const ax = it.ax;
+          const nx = a === 'start' ? ax - R.x : a === 'end' ? COL - (R.x + R.w - ax) : COL / 2 + (ax - Rcx) * fv;
+          const s = el.tagName === 'text' ? Math.min(1, (COL - 60) / b.w) : 1;
+          t = `translate(${nx} ${mapY(b.y)}) scale(${s}) translate(${-ax} ${-b.y})`;
+        }
+        el.setAttribute('transform', `${t} ${it.tf}`.trim());
+      });
+      Y += Hm + 50;
+    });
+    return Y - 50;
+  }
+
   function fitSheet() {
     if (!innerWidth || !innerHeight) return;   // hidden tab / zero-size frame
+    const was = phone;
+    phone = isPhone();
+    stage.classList.toggle('phone', phone);
+    document.body.classList.toggle('phone', phone);
+    if (was) resetPhone();
+    if (phone) {
+      spread(1);                               // original positions first, then restack
+      const H = applyPhone();
+      VIEW = { x: -MPAD, y: -MPAD, w: COL + 2 * MPAD, h: H + 2 * MPAD };
+      svg.style.height = `${(innerWidth * VIEW.h) / VIEW.w}px`;
+      svg.setAttribute('viewBox', `${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`);
+      papers.forEach((r) => { r.setAttribute('x', VIEW.x); r.setAttribute('y', VIEW.y); r.setAttribute('width', VIEW.w); r.setAttribute('height', VIEW.h); });
+      drawBorder(VIEW, 0.45);
+      return;
+    }
+    svg.style.height = '';
     const bw = CONTENT.w + 2 * MARGIN, bh = CONTENT.h + 2 * MARGIN, a = innerWidth / innerHeight;
     let w = bw, h = bh;
     if (a > bw / bh) w = bh * a; else h = bw / a;
@@ -177,6 +318,7 @@
     drawBorder(VIEW);
   }
   fitSheet();
+  if (document.fonts) document.fonts.ready.then(fitSheet);   // text widths change once Barlow has loaded
 
   /* ---------- hover tooltip ---------- */
   function showTip(e) {
@@ -1015,7 +1157,8 @@
 
     // 2. the camera dives into the sheet: zoom toward the drawing, blur, fade
     const cx = r0.x + r0.w / 2, cy = r0.y + r0.h / 2;
-    svg.style.transformOrigin = `${cx}px ${cy}px`;
+    const sr = svg.getBoundingClientRect();     // the sheet may be scrolled (phones)
+    svg.style.transformOrigin = `${cx - sr.left}px ${cy - sr.top}px`;
     svg.style.willChange = 'transform, opacity';
     svg.animate([
       { opacity: 1, transform: 'none' },
@@ -1090,7 +1233,8 @@
     body.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(40px)' }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
     const SWAP = 560;
     page.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1, delay: SWAP, fill: 'forwards' });
-    svg.style.transformOrigin = `${cx}px ${cy}px`;
+    const sr = svg.getBoundingClientRect();     // the sheet may be scrolled (phones)
+    svg.style.transformOrigin = `${cx - sr.left}px ${cy - sr.top}px`;
     svg.style.willChange = 'transform, opacity';
     svg.animate([
       { opacity: 0, transform: 'scale(1.7)' },

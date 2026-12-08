@@ -399,3 +399,17 @@ body.pj-open .hud { display: none; }
 #sheet .author:hover .title, #sheet .author:focus-visible .title { fill: var(--amber); }
 #sheet .author:hover .hand, #sheet .author:focus-visible .hand { fill: var(--line); }
 .project.short-hero .pj-hero { height: 28vh; min-height: 170px; }   /* About page: the name needs less room than a drawing */
+
+/* ---------- phones: the sheet becomes one scrolling column (js/app.js, applyPhone) ---------- */
+#stage.phone { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+#stage.phone #sheet { height: auto; }
+#stage.phone .bp .ref { font-size: 18px; }                 /* od-ignore: drawing units, thinner border band */
+#stage.phone #sheet > g:not(.vehicle) > text.t,
+#stage.phone #sheet > text.t,
+#stage.phone #sheet > a > text.t { font-size: 40px; }      /* od-ignore: drawing units, box lettering read on a phone */
+#stage.phone #sheet > g:not(.vehicle) > text.t.head,
+#stage.phone #sheet > text.t.head { font-size: 52px; }     /* od-ignore: drawing units, box titles read on a phone */
+#stage.phone .ach-certificates { font-size: 44px; }        /* od-ignore: sheet units inside the SVG */
+#stage.phone .ach-roles, #stage.phone .ach-internships { font-size: 52px; }   /* od-ignore: sheet units inside the SVG */
+body.phone .hud { top: auto; bottom: var(--ds-space-16); right: var(--ds-space-16); }   /* thumb reach, and clear of the name */
+#stage.phone #sheet > g:not(.vehicle) > text.t.small { font-size: 32px; }   /* od-ignore: drawing units, captions read on a phone */

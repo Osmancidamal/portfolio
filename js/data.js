@@ -59,7 +59,7 @@ window.PROJECTS = {
     kicker: 'DRAWING 00 · AUTHOR',
     title: 'Osman Can Çıdamal',
     tagline: 'Rocketry · UAV · robotics · avionics',
-    summary: 'I’m an aircraft-maintenance student in İstanbul who designs the electronics that fly: rocket flight computers, UAV flight-controller setups and onboard computer vision. I founded the flyIST rocket team and captained Greylag UAV to the SUAS 2026 finals in Tulsa.',
+    summary: 'I study aircraft maintenance in İstanbul and build the electronics for rockets and drones. I started the flyIST rocket team, designed its flight computer, and led our drone team, Greylag, to the SUAS 2026 final in Tulsa.',
     heroH: 0.28,   // isim için daha kısa üst alan (ekran yüksekliğinin oranı)
     cover: { src: 'assets/about/launch-pad.webp', alt: 'Osman Can Çıdamal beside the L1256 rocket on its launch rail', pos: 'center 55%' },
     links: [
@@ -99,7 +99,7 @@ window.PROJECTS = {
       { label: 'YouTube', url: 'https://www.youtube.com/@flyISTRocketTeam/videos' },
       { label: 'Instagram', url: 'https://www.instagram.com/flyistmtal/' }
     ],
-    summary: 'A team rocket flying on an L-class motor, with a two-parachute recovery system and an avionics bay. Designed in OpenRocket.',
+    summary: 'The rocket my team flew at TEKNOFEST 2025. It reached 2594 m, 2 m from the altitude we had simulated, and we finished as finalists, 7th among high-school teams.',
 
     video: {
       youtube: '',      // YouTube linkindeki kimlik, örnek: 'dQw4w9WgXcQ'
@@ -108,7 +108,7 @@ window.PROJECTS = {
     },
     photos: [],
     // CAD kesit görünüşü: çizimle aynı yönde (burun solda), sayfada tam genişlikte
-    cutaway: { src: 'assets/roket/render-cutaway.webp', alt: 'CAD cutaway render of the rocket, nose on the left: parachutes, payload, avionics bay and motor', caption: 'CAD cutaway, drawn the same way round as DRAWING 01: nose cone, parachutes, payload, avionics bay, motor and fins.' },
+    cutaway: { src: 'assets/roket/render-cutaway.webp', alt: 'CAD cutaway render of the rocket, nose on the left: parachutes, payload, avionics bay and motor', caption: 'CAD cutaway, nose on the left as in DRAWING 01: nose cone, parachutes, payload, avionics bay, motor and fins.' },
 
     // Proje sayfasında çizimin altından açılan gerçek fotoğraf.
     // match: fotoğraftaki iki nokta (piksel) ile çizimdeki aynı iki nokta (çizim birimi, mm).
@@ -160,9 +160,9 @@ window.PROJECTS = {
       { src: 'assets/roket/detail-rail.webp', wide: true, caption: 'On the launch rail before the flight', alt: 'The rocket on the tilted launch rail, TEKNOFEST banner behind it' },
       { src: 'assets/roket/detail-closeup.webp', caption: 'Signed airframe and remove-before-flight tag', alt: 'Close-up of the rocket on the rail, covered in signatures, with a remove-before-flight tag' },
       { src: 'assets/roket/detail-integration.webp', wide: true, caption: 'Integration check on the horizontal rail', alt: 'Team members checking the rocket on the horizontal launch rail' },
-      { src: 'assets/roket/detail-recovery.webp', pos: 'center 72%', caption: 'Recovered after the flight; the parachute lies behind', alt: 'Team members pointing at the recovered rocket on the ground, parachute nearby' },
-      { src: 'assets/roket/detail-ground.webp', wide: true, caption: 'Ground station: tracking the telemetry with Yagi antennas', alt: 'Team members seen from behind, holding Yagi antennas toward the launch range' },
-      { src: 'assets/roket/detail-bay.webp', caption: 'Avionics bay: my flight computer (DRAWING 06) beside an RRC3 altimeter', alt: 'The avionics bay: a custom flight computer board and an RRC3 altimeter on a cylindrical sled' }
+      { src: 'assets/roket/detail-recovery.webp', pos: 'center 72%', caption: 'Recovered after the flight, with the parachute behind', alt: 'Team members pointing at the recovered rocket on the ground, parachute nearby' },
+      { src: 'assets/roket/detail-ground.webp', wide: true, caption: 'Tracking the telemetry with Yagi antennas', alt: 'Team members seen from behind, holding Yagi antennas toward the launch range' },
+      { src: 'assets/roket/detail-bay.webp', caption: 'Avionics bay, with my flight computer (DRAWING 06) next to an RRC3 altimeter', alt: 'The avionics bay: a custom flight computer board and an RRC3 altimeter on a cylindrical sled' }
     ],
 
     team: { src: 'assets/roket/team.webp', caption: 'flyIST Rocket Team at TEKNOFEST 2025', alt: 'The flyIST rocket team, nine members in blue lab coats, in front of the launch rail' },
@@ -187,7 +187,7 @@ window.PROJECTS = {
       'Payload',
       'Avionics bay',
       'Rail buttons (2)',
-      'Motor — L1256',
+      'Motor (L1256)',
       'Fins'
     ],
     statsNote: 'Length, mass, stability and CG / CP from the OpenRocket design. Apogee, velocity and acceleration from the flight telemetry.',
@@ -228,7 +228,7 @@ window.PROJECTS = {
       { label: 'YouTube', url: 'https://www.youtube.com/@Greylag%C4%B0HA/videos' },
       { label: 'Instagram', url: 'https://www.instagram.com/greylag.iha/' }
     ],
-    summary: 'Built for TEKNOFEST 2025, where it reached the finals. LAG-3 streams live video and drops two 0.5 kg payloads with its own release mechanism. Its telemetry ground station runs locally developed software, with Mission Planner configured by the team.',
+    summary: 'A fixed-wing drone that sends live video to the ground and drops two half-kilogram payloads. It took us to the TEKNOFEST 2025 UAV final.',
     video: null,
     photos: [
       { src: 'assets/iha1/pilot.webp', alt: 'A pilot with FPV goggles and a transmitter behind LAG-3, in front of the TEKNOFEST UAV competition banner', caption: 'LAG-3 and its pilot at the TEKNOFEST 2025 UAV competition' }
@@ -251,7 +251,7 @@ window.PROJECTS = {
       { src: 'assets/iha1/runway.webp', wide: true, pos: '30% 75%', caption: 'On the runway at TEKNOFEST 2025', alt: 'LAG-3 rolling on the runway' },
       { src: 'assets/iha1/flight.webp', pos: '10% center', caption: 'In flight', alt: 'LAG-3 in flight above the trees' }
     ],
-    highlight: { title: 'MINISTER’S VISIT', src: 'assets/iha1/minister.webp', caption: 'Yusuf Tekin, Minister of National Education of Türkiye, with our UAV', alt: 'Yusuf Tekin, Minister of National Education of Türkiye, leaning over the UAV on a table with team members around' },
+    highlight: { title: "MINISTER'S VISIT", src: 'assets/iha1/minister.webp', caption: 'Yusuf Tekin, Minister of National Education of Türkiye, with our UAV', alt: 'Yusuf Tekin, Minister of National Education of Türkiye, leaning over the UAV on a table with team members around' },
     team: { src: 'assets/iha1/team.webp', caption: 'With the team at the TEKNOFEST 2025 UAV competition, Cengiz Topel Airport', alt: 'Nine people with LAG-3 in front of the TEKNOFEST UAV competition banner' },
     stats: [
       { label: 'WINGSPAN', value: '1600 mm' },
@@ -280,7 +280,7 @@ window.PROJECTS = {
       { label: 'YouTube', url: 'https://www.youtube.com/@Greylag%C4%B0HA/videos' },
       { label: 'Instagram', url: 'https://www.instagram.com/greylag.iha/' }
     ],
-    summary: 'The successor of LAG-3: a larger fixed-wing UAV with a carbon-fibre fuselage that still comes apart completely for transport.',
+    summary: 'The aircraft we built after LAG-3: bigger, with a carbon-fibre fuselage we laid up ourselves. It still comes apart for transport.',
     video: null,
     cover: { src: 'assets/iha2/lag4-ground.webp', alt: 'LAG-4 fixed-wing UAV on the ground with its radio transmitter', pos: 'center 70%' },
     photos: [
@@ -298,7 +298,7 @@ window.PROJECTS = {
       { src: 'assets/iha2/flight-1.webp', ratio: '9 / 16', caption: 'LAG-4 in flight, climbing out', alt: 'LAG-4 flying against a pale sky above dry fields and hills' },
       { src: 'assets/iha2/flight-2.webp', ratio: '9 / 16', caption: 'Low pass over the field', alt: 'LAG-4 flying low over a dry field with hills and a lake behind' },
       { src: 'assets/iha2/part-cured-1.webp', ratio: '9 / 16', caption: 'Carbon-fibre part after curing', alt: 'A cured carbon-fibre part held up in a classroom' },
-      { src: 'assets/iha2/layup-vacuum.webp', wide: true, caption: 'Vacuum bagging the carbon-fibre parts: resin trap and gauge on the left', alt: 'Carbon-fibre parts sealed in a vacuum bag on a table, connected by tubes to a resin trap with a pressure gauge' },
+      { src: 'assets/iha2/layup-vacuum.webp', wide: true, caption: 'Vacuum bagging the carbon-fibre parts, with the resin trap and gauge on the left', alt: 'Carbon-fibre parts sealed in a vacuum bag on a table, connected by tubes to a resin trap with a pressure gauge' },
       { src: 'assets/iha2/part-cured-2.webp', pos: 'center 40%', caption: 'Cured part on the workshop bench', alt: 'A cured carbon-fibre part held in a hand above a workshop bench' }
     ],
     stats: [
@@ -324,7 +324,7 @@ window.PROJECTS = {
       { label: 'YouTube', url: 'https://www.youtube.com/@Greylag%C4%B0HA/videos' },
       { label: 'Instagram', url: 'https://www.instagram.com/greylag.iha/' }
     ],
-    summary: 'Built for SUAS 2026, where we were finalists. LAG-X flies for about 40 minutes, processes its camera images on board and delivers its payloads with winches.',
+    summary: 'A four-rotor drone that flies a search-and-delivery mission by itself: it maps an area, finds a mannequin and a tent, and lowers a package to each. We took it to the SUAS 2026 final in Tulsa.',
     video: null,
     photos: [
       { src: 'assets/iha3/hover.webp', alt: 'LAG-X hovering with a water bottle and a second payload hanging under it, its pilot beside it', caption: 'Hovering with both payloads during a test flight' }
@@ -387,10 +387,10 @@ window.PROJECTS = {
     links: [
       { label: 'Instagram', url: 'https://www.instagram.com/robot.ist/' }
     ],
-    summary: 'The robot that won the 2024 VEX Türkiye National Final in Over Under and went on to the World Championship in Dallas.',
+    summary: 'The VEX robot that won the 2024 Türkiye National Final and took us to the World Championship in Dallas. I wrote its autonomous code.',
     video: { youtube: '', src: '', caption: '' },
     photos: [
-      { src: 'assets/robot/robot-34.webp', alt: 'Robot 34100A seen from the front corner', caption: 'Arm stowed, rubber-band intake roller at the front.' },
+      { src: 'assets/robot/robot-34.webp', alt: 'Robot 34100A seen from the front corner', caption: 'Arm folded down, with the rubber-band intake roller at the front.' },
       { src: 'assets/robot/robot.webp', alt: 'Robot with the top arm raised and side flaps open', caption: 'Arm raised and flaps open.' },
       { src: 'assets/robot/robot-detail.webp', alt: 'Close-up of the gear train and V5 brain', caption: 'Gear train, pneumatics and the V5 brain.' }
     ],
@@ -446,11 +446,11 @@ window.PROJECTS = {
       { label: 'YouTube', url: 'https://www.youtube.com/@flyISTRocketTeam/videos' },
       { label: 'Instagram', url: 'https://www.instagram.com/flyistmtal/' }
     ],
-    summary: 'The flight computer I designed for TULPAR, our L1256 rocket: a custom PCB that reads an IMU, a barometer and GPS, logs to a micro-SD card and sends telemetry to the ground station over a LoRa radio. A second board carries the payload electronics.',
+    summary: 'The board I designed to fly in TULPAR. It reads the sensors, opens the parachute at the top of the flight, records everything and sends it to the ground by radio.',
 
     video: null,      // video yoksa null bırak (sayfada boş kutu çıkmaz)
     photos: [
-      { src: 'assets/aviyonik/payload.webp', alt: 'The payload board on a desk, with a GPS patch antenna, a LoRa antenna and micro-SD cards', caption: 'Payload board on the bench, with its GPS patch antenna and LoRa antenna.' }
+      { src: 'assets/aviyonik/payload.webp', alt: 'The payload board on a desk, with a GPS patch antenna, a LoRa antenna and micro-SD cards', caption: 'The payload board with its GPS patch antenna and LoRa antenna.' }
     ],
 
     // Çizimin altından açılan fotoğraf. match: karttaki iki montaj deliği (çizimde PCB pikseli).
@@ -483,14 +483,14 @@ window.PROJECTS = {
     // Çizimdeki 1–9 numaralı balonlarla aynı sırada
     parts: [
       'Microcontroller module (ATmega2560)',
-      'IMU — BNO055',
-      'Barometer — BMP280',
+      'IMU (BNO055)',
+      'Barometer (BMP280)',
       'GPS module',
       'Micro-SD card logger',
-      'LoRa radio — E22-900T22D',
+      'LoRa radio (E22-900T22D)',
       'Status buzzers (3)',
-      'DC-DC converter — MP1584',
-      'RS-232 level shifter — MAX3232'
+      'DC-DC converter (MP1584)',
+      'RS-232 level shifter (MAX3232)'
     ],
     role: [
       'TODO What exactly did you do? (e.g. drew the schematic, routed the PCB in EasyEDA, soldered and tested it)',
@@ -506,7 +506,7 @@ window.PROJECTS = {
     next: {
       title: 'NEXT REVISION',
       sub: 'SMD · three stacked round boards',
-      text: 'My second flight computer, redesigned with surface-mount (SMD) parts on three round boards that stack on a shared 20-pin header. B2 carries the microcontroller, the micro-SD slot and USB; B3 the radio module and its antenna connector; B1 the connectors and power.',
+      text: 'The second version keeps the same sensors but uses surface-mount (SMD) parts on three round boards, stacked on a shared 20-pin header. B2 has the microcontroller, the micro-SD slot and USB. B3 has the radio and its antenna connector, and B1 the connectors and power.',
       note: 'TODO: what changed and why (size, weight, reliability), and how far it is (designed, ordered, tested). Check the B1–B3 roles.',
       boards: [
         { src: 'assets/aviyonik/ukb2-b1.webp', label: 'B1', caption: 'Connectors and power', alt: 'PCB layout of round board B1' },

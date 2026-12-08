@@ -27,7 +27,7 @@ window.SITE = {
       { year: '2026', month: 'Feb', title: 'MIT Zero Robotics — World finalist · only team from Türkiye' },
       { year: '2025', month: 'Oct', title: 'NASA Space Apps, Kocaeli — Hackathon · 1st place · global nominee' },
       { year: '2025', month: 'Sep', title: 'TEKNOFEST Rocket Competition — Finalist · 7th in high school · altitude-accuracy record' },
-      { year: '2025', month: 'Sep', title: 'TEKNOFEST Fixed-Wing UAV — Finalist · competition speed record' },
+      { year: '2025', month: 'Sep', title: 'TEKNOFEST Fixed-Wing UAV — Finalist · speed record, ~150 km/h' },
       { year: '2024', month: 'Apr', title: 'VEX World Championship — Dallas, Texas · competed' },
       { year: '2024', month: 'Mar', title: 'VEX Türkiye National Final — Tournament Champions · team 34100A' },
       { year: '2024', month: 'Feb', title: 'VEX İstanbul Tournament — Robot Skills Champion · 291 pts' },
@@ -36,8 +36,8 @@ window.SITE = {
     ],
     // Stajlar: paftada ayrı INTERNSHIPS kutusunda. 'Şirket — Görev · Şehir, Ülke'. url: şirketin sitesi (başlığa tıklayınca açılır).
     internships: [
-      { year: '2026', month: 'Aug–Sep', title: 'Vantaa Vocational College Varia — Maintenance intern · selected by exam · Vantaa, Finland', url: 'https://varia.vantaa.fi' },
-      { year: '2026', month: 'Jul–Aug', title: 'TUSAŞ · Turkish Aerospace — Aircraft electronics intern · Ankara, Türkiye', url: 'https://www.tusas.com' },
+      { year: '2026', month: 'Aug–Sep', title: 'Vantaa Vocational College Varia — Maintenance intern · Erasmus+ · Vantaa, Finland', url: 'https://varia.vantaa.fi' },
+      { year: '2026', month: 'Jul–Aug', title: 'TUSAŞ · Turkish Aerospace — UAV electronics intern · Ankara, Türkiye', url: 'https://www.tusas.com' },
       { year: '2025', month: 'Aug', title: 'Turkish Technic · THY Teknik — Maintenance intern · İstanbul, Türkiye', url: 'https://www.turkishtechnic.com' },
       { year: '2024', month: 'Jul–Aug', title: 'Genel Havacılık A.Ş. · Sabiha Gökçen — Maintenance intern, private jets · İstanbul, Türkiye', url: 'https://www.genelhavacilik.com.tr/' }
     ],
@@ -64,8 +64,8 @@ window.PROJECTS = {
     cover: { src: 'assets/about/launch-pad.webp', alt: 'Osman Can Çıdamal beside the L1256 rocket on its launch rail', pos: 'center 55%' },
     links: [
       { label: 'E-mail', url: 'mailto:osmancidamal5@gmail.com' },
-      { label: 'CV (PDF)', url: '' },      // CV dosyası: örnek 'assets/about/cv.pdf'
-      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/osman-can-%C3%A7idamal-36823030b' }
+      { label: 'CV (PDF)', url: 'assets/about/osman-can-cidamal-cv.pdf' },      // CV dosyası: örnek 'assets/about/cv.pdf'
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/osmancancidamal' }
     ],
     video: null,
     photos: [
@@ -79,11 +79,12 @@ window.PROJECTS = {
       { label: 'TEAMS', value: 'flyIST (founder) · Greylag UAV · robotIST' },
       { label: 'ROLES', value: 'Captain · aerodynamic and structural design · avionics · autonomous software' },
       { label: 'INTERNSHIPS', value: '4 · summers of 2024, 2025 and 2026' },
-      { label: 'TEACHING', value: 'FPV drone instructor, T3 Foundation, since Oct 2026 · VEX volunteer referee, 2024–25' },
+      { label: 'TEACHING', value: 'FPV drone instructor, T3 Foundation, since Oct 2026 · volunteer VEX referee and TEKNOFEST 2025 volunteer' },
       { label: 'WORK', value: 'FPV drone builds and radio firmware for customers' },
       { label: 'TRAINING', value: 'T3 Foundation FPV Drone Instructor Program, 2026 · Roketsan Academy Rocket Competition Program, 2024' },
-      { label: 'SOFTWARE', value: 'C++ · Python · Arduino · KiCad · EasyEDA' },
-      { label: 'CAD AND UAV', value: 'CATIA V5 · Fusion 360 · AutoCAD · XFLR5 · ArduPilot · Pixhawk · NVIDIA Jetson · YOLO' },
+      { label: 'PROGRAMMING', value: 'C++ · Python' },
+      { label: 'EMBEDDED AND UAV', value: 'Arduino · ArduPilot · Pixhawk · NVIDIA Jetson · YOLO' },
+      { label: 'ELECTRONICS AND CAD', value: 'KiCad · EasyEDA · CATIA V5 · Fusion 360 · AutoCAD · XFLR5' },
       { label: 'WANT TO STUDY', value: 'Electrical and electronics · mechatronics · aerospace' },
       { label: 'LANGUAGES', value: 'Turkish (native) · English (B2+)' }
     ],
@@ -232,7 +233,7 @@ window.PROJECTS = {
       { label: 'YouTube', url: 'https://www.youtube.com/@Greylag%C4%B0HA/videos' },
       { label: 'Instagram', url: 'https://www.instagram.com/greylag.iha/' }
     ],
-    summary: 'A fixed-wing drone that sends live video to the ground and drops two half-kilogram payloads. It took us to the TEKNOFEST 2025 fixed-wing UAV final, where it set the competition speed record.',
+    summary: 'A fixed-wing drone that sends live video to the ground and drops two half-kilogram payloads. It took us to the TEKNOFEST 2025 fixed-wing UAV final, where it set the competition speed record at about 150 km/h.',
     video: null,
     photos: [
       { src: 'assets/iha1/pilot.webp', alt: 'A pilot with FPV goggles and a transmitter behind LAG-3, in front of the TEKNOFEST UAV competition banner', caption: 'LAG-3 and its pilot at the TEKNOFEST 2025 UAV competition' }

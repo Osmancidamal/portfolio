@@ -626,24 +626,32 @@
   cloudLayer.appendChild(fog);
   const puffs = [];
   const rnd = (a, b) => a + Math.random() * (b - a);
-  function cloudBackground() {
-    const g = ['radial-gradient(ellipse 60% 35% at 50% 78%, rgba(150,186,226,.55), rgba(150,186,226,0) 70%)'];
+  // each puff is drawn once into a small canvas; the browser only stretches and moves that bitmap,
+  // so the clouds cost the same on a 4K screen as on a phone (no big gradients redrawn per frame)
+  function cloudCanvas() {
+    const W = 256, H = 184, cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const g = cv.getContext('2d');
+    const shade = g.createRadialGradient(W * 0.5, H * 0.78, 0, W * 0.5, H * 0.78, W * 0.42);
+    shade.addColorStop(0, 'rgba(150,186,226,.55)'); shade.addColorStop(1, 'rgba(150,186,226,0)');
+    g.fillStyle = shade; g.fillRect(0, 0, W, H);
     for (let k = 0; k < 5; k++) {
-      const x = rnd(22, 78), y = rnd(30, 62), r = rnd(26, 40);
-      g.push(`radial-gradient(circle at ${x}% ${y}%, rgba(246,250,255,1) 0, rgba(240,247,255,.96) ${r * 0.5}%, rgba(232,241,251,0) ${r}%)`);
+      const x = W * rnd(0.22, 0.78), y = H * rnd(0.30, 0.62), r = W * rnd(0.26, 0.40);
+      const p = g.createRadialGradient(x, y, 0, x, y, r);
+      p.addColorStop(0, 'rgba(246,250,255,1)'); p.addColorStop(0.5, 'rgba(240,247,255,.96)'); p.addColorStop(1, 'rgba(232,241,251,0)');
+      g.fillStyle = p; g.fillRect(0, 0, W, H);
     }
-    return g.join(',');
+    return cv;
   }
-  const COLS = 4, ROWS = 3;
+  const COLS = 3, ROWS = 2;
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-    const el = document.createElement('div');
+    const el = cloudCanvas();
     el.className = 'cloud';
-    el.style.background = cloudBackground();
     cloudLayer.appendChild(el);
     puffs.push({ el, fx: (c + 0.5) / COLS + rnd(-0.06, 0.06), fy: (r + 0.5) / ROWS + rnd(-0.07, 0.07), s: rnd(0.85, 1.25) });
   }
   function layoutClouds() {
-    const size = Math.max(innerWidth, innerHeight) * 0.7;
+    const size = Math.max(innerWidth, innerHeight) * 0.85;
     puffs.forEach((p) => {
       const d = size * p.s;
       Object.assign(p.el.style, { width: `${d}px`, height: `${d * 0.72}px`, left: `${p.fx * innerWidth - d / 2}px`, top: `${p.fy * innerHeight - d * 0.36}px` });
@@ -1122,6 +1130,7 @@
       layoutFlight();
       renderScenes();
       fly.classList.add('landed');
+      svg.style.visibility = 'hidden';   // the page covers the sheet: stop drawing it underneath
       // landing flash: amber tint fading out, done as a GPU filter (no per-line repaint)
       fly.style.willChange = 'filter';
       fly.animate([{ filter: FLASH }, { filter: 'none' }], { duration: 1200, easing: 'ease-out' })
@@ -1155,15 +1164,9 @@
     fly.animate([{ filter: 'none' }, { filter: INK, offset: 0.12 }, { filter: INK, offset: 0.55 }, { filter: 'none', offset: 0.8 }, { filter: 'none' }],
       { duration: 1400, easing: 'linear' });
 
-    // 2. the camera dives into the sheet: zoom toward the drawing, blur, fade
+    // 2. the sheet stays put: the clouds cover it. (Zooming the whole sheet made the browser
+    //    redraw thousands of lines at a new size every frame, which stuttered on most devices.)
     const cx = r0.x + r0.w / 2, cy = r0.y + r0.h / 2;
-    const sr = svg.getBoundingClientRect();     // the sheet may be scrolled (phones)
-    svg.style.transformOrigin = `${cx - sr.left}px ${cy - sr.top}px`;
-    svg.style.willChange = 'transform, opacity';
-    svg.animate([
-      { opacity: 1, transform: 'none' },
-      { opacity: 0, transform: 'scale(1.7)' }
-    ], { duration: 900, easing: 'cubic-bezier(.55,0,.75,.2)', fill: 'forwards' });
 
     // 3. clouds roll in around the drawing (it soars above them), the page swaps in behind, then the clouds part
     page.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: 620, fill: 'both' });
@@ -1198,6 +1201,7 @@
       page.getAnimations({ subtree: true }).forEach((a) => a.cancel());
       svg.getAnimations().forEach((a) => a.cancel());
       svg.style.willChange = '';
+      svg.style.visibility = '';
       fly.remove();
       page.hidden = true;
       body.innerHTML = '';
@@ -1224,6 +1228,7 @@
     place(fly, { x: rc.left, y: rc.top, w: rc.width, h: rc.height });
 
     // put the sheet back to its resting geometry so we can measure the target
+    svg.style.visibility = '';
     svg.getAnimations().forEach((a) => a.cancel());
     svg.style.opacity = '0';
     const r0 = sheetRect(vehicle);
@@ -1233,13 +1238,6 @@
     body.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(40px)' }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
     const SWAP = 560;
     page.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1, delay: SWAP, fill: 'forwards' });
-    const sr = svg.getBoundingClientRect();     // the sheet may be scrolled (phones)
-    svg.style.transformOrigin = `${cx - sr.left}px ${cy - sr.top}px`;
-    svg.style.willChange = 'transform, opacity';
-    svg.animate([
-      { opacity: 0, transform: 'scale(1.7)' },
-      { opacity: 1, transform: 'none' }
-    ], { duration: 1000, delay: SWAP, easing: EASE_OUT, fill: 'both' });
     const skies = cloudsIn(innerWidth / 2, innerHeight * 0.3, 550).then(() => cloudsOut(cx, cy, 1000));
 
     const to = `translate(${r0.x - rc.left}px, ${r0.y - rc.top}px) scale(${r0.w / rc.width})`;

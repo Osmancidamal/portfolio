@@ -239,7 +239,7 @@ body.pj-open .hud { display: none; }
 .clouds { position: fixed; inset: 0; z-index: 28; pointer-events: none; display: none; overflow: hidden; }
 .clouds .fog { position: absolute; inset: 0; opacity: 0;
   background: radial-gradient(ellipse at 50% 40%, #f6faff 0%, #e3eef9 55%, #c7dbf0 100%); }
-.clouds .cloud { position: absolute; border-radius: 50%; opacity: 0; will-change: transform, opacity; contain: strict; }
+.clouds .cloud { position: absolute; opacity: 0; will-change: transform, opacity; }   /* small canvas bitmaps, stretched by the GPU */
 /* the flying drawing turns to dark ink while it crosses the clouds */
 .flyer-layer .pj-svg { will-change: transform, filter; }
 
